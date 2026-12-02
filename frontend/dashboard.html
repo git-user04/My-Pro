@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | TextSwap</title>
+<meta name="description" content="Buy and sell second-hand textbooks matched to your course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="dashboard">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/" aria-label="TextSwap home">Text<span>Swap</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/login.html">Log in</a><a class="btn accent" href="/register.html">Create account</a></nav>
+</div></header>
+<main id="main" class="auth"><div class="wrap">
+<div class="card wide"><h1 id="greeting">Welcome</h1>
+<p class="muted" id="who"></p>
+<div id="msg" class="alert" role="alert" hidden></div>
+<div id="verify-box" class="alert info" hidden>
+  Verify your email to list books and send requests. We sent a link to your inbox.
+  <button id="resend" class="linklike" type="button">Send it again</button>
+</div>
+<p id="verified-note" class="alert ok" hidden>Your email is verified. You are ready to list and request books.</p>
+<p>Course lists, listings and suggestions arrive in the next releases of TextSwap. Your account is set up and waiting.</p>
+</div></div></main><footer class="site-footer"><div class="wrap">
+  TextSwap connects students. Meet in public places, and never share your home address.
+</div></footer>
+<script type="module" src="/js/dashboard.js"></script>
+</body></html>
