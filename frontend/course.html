@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course | TextSwap</title>
+<meta name="description" content="Buy and sell second-hand textbooks matched to your course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="course">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/" aria-label="TextSwap home">Text<span>Swap</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/login.html">Log in</a><a class="btn accent" href="/register.html">Create account</a></nav>
+</div></header>
+<main id="main" class="auth"><div class="wrap stackwide">
+<div><h1 id="title">Course</h1><p id="inst" class="muted"></p></div>
+<div id="msg" class="alert" role="alert" hidden></div>
+<section id="mine-box" class="card wide">
+  <h2>Are you taking this course?</h2>
+  <form id="mine-form" class="row">
+    <label class="sr" for="term">Term</label><select id="term"></select>
+    <label class="sr" for="year">Year</label><input id="year" type="number" min="2000" max="2100" required class="narrow">
+    <button class="btn accent" type="submit">Add to my courses</button>
+  </form>
+  <p id="mine-done" hidden>This course is in <a href="/my-courses.html">your courses</a>.</p>
+</section>
+<section class="card wide">
+  <h2>Verified books</h2>
+  <p class="hint">Verified means at least <span id="threshold">2</span> students confirmed the entry. Only verified books drive suggestions.</p>
+  <ul id="verified-list" class="items"></ul>
+  <p id="verified-empty" class="muted" hidden>No verified books yet. Add the books your course uses, then ask classmates to confirm.</p>
+</section>
+<section id="pending-section" class="card wide" hidden>
+  <h2>Waiting for confirmation</h2>
+  <p class="hint">If you use this book in the course, confirm it. If something is wrong, report it.</p>
+  <ul id="pending-list" class="items"></ul>
+</section>
+<section id="add-book" class="card wide" hidden>
+  <h2>Add a book to this course</h2>
+  <form id="book-form" novalidate>
+    <div class="field"><label for="isbn">ISBN (optional but best)</label>
+      <div class="row"><input id="isbn" name="isbn" type="text" inputmode="numeric" placeholder="978-0-262-03384-8">
+      <button id="lookup" class="btn secondary" type="button">Look up</button></div>
+      <p class="hint">Look up fills in the details when it can. You can always type them yourself.</p></div>
+    <div class="field"><label for="book-title">Title</label><input id="book-title" name="title" type="text" required maxlength="300"></div>
+    <div class="field"><label for="author">Author</label><input id="author" name="author" type="text" required maxlength="300"></div>
+    <div class="field"><label for="edition">Edition</label><input id="edition" name="edition" type="text" maxlength="50" placeholder="3rd">
+      <p class="hint">Edition matters. Different editions are treated as different books.</p></div>
+    <div class="field"><label for="requirement">Is it required or recommended?</label>
+      <select id="requirement" name="requirement"><option value="required">Required</option><option value="recommended">Recommended</option></select></div>
+    <button class="btn accent" type="submit">Add book</button>
+  </form>
+</section>
+<p id="verify-note" class="alert info" hidden>Verify your email to add or confirm books.</p>
+<p id="login-note" class="muted" hidden><a href="/login.html">Log in</a> to add or confirm books.</p>
+</div></main><footer class="site-footer"><div class="wrap">
+  TextSwap connects students. Meet in public places, and never share your home address.
+</div></footer>
+<script type="module" src="/js/course.js"></script>
+</body></html>

@@ -59,3 +59,24 @@ def json_body():
     if not isinstance(data, dict):
         raise ApiError("invalid_json", "Send a JSON object in the request body.")
     return data
+
+
+def _isbn13_check(body12):
+    return str((10 - sum(int(c) * (1 if i % 2 == 0 else 3) for i, c in enumerate(body12)) % 10) % 10)
+
+
+def normalize_isbn(value):
+    """Accepts ISBN-10 or ISBN-13 (hyphens/spaces ok), validates the checksum, returns ISBN-13."""
+    bad = ApiError("invalid_isbn", "That ISBN is not valid. Check the digits and try again.")
+    if not isinstance(value, str):
+        raise bad
+    s = re.sub(r"[\s\-]", "", value).upper()
+    if re.fullmatch(r"\d{9}[\dX]", s):
+        total = sum((10 - i) * (10 if ch == "X" else int(ch)) for i, ch in enumerate(s))
+        if total % 11:
+            raise bad
+        body = "978" + s[:9]
+        return body + _isbn13_check(body)
+    if re.fullmatch(r"\d{13}", s) and s[:3] in ("978", "979") and _isbn13_check(s[:12]) == s[12]:
+        return s
+    raise bad

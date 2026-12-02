@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses | TextSwap</title>
+<meta name="description" content="Buy and sell second-hand textbooks matched to your course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="courses">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/" aria-label="TextSwap home">Text<span>Swap</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/login.html">Log in</a><a class="btn accent" href="/register.html">Create account</a></nav>
+</div></header>
+<main id="main" class="auth"><div class="wrap stackwide">
+<h1 class="h2">Find your course</h1>
+<form id="search-form" class="card wide" role="search">
+  <label for="q">Search by course code, title or college</label>
+  <div class="row"><input id="q" name="q" type="search" placeholder="e.g. CS301 or Anna University" autocomplete="off">
+  <button class="btn" type="submit">Search</button></div>
+</form>
+<ul id="results" class="items"></ul>
+<p id="empty" class="muted" hidden>No course matches yet. Add it below so classmates can find it.</p>
+<section id="add-panel" class="card wide">
+  <h2>Course missing? Add it</h2>
+  <div id="add-msg" class="alert" role="alert" hidden></div>
+  <form id="add-form" novalidate>
+    <div class="field"><label for="institution">College or university</label>
+      <input id="institution" type="text" list="inst-list" autocomplete="off" required>
+      <datalist id="inst-list"></datalist>
+      <p class="hint">Pick from the suggestions if it appears, so we avoid duplicates.</p></div>
+    <div id="dupe-box" class="alert info stackbox" hidden></div>
+    <div class="field"><label for="code">Course code</label><input id="code" type="text" required maxlength="30" placeholder="CS301"></div>
+    <div class="field"><label for="title">Course title</label><input id="title" type="text" required maxlength="255" placeholder="Algorithms"></div>
+    <button class="btn accent" type="submit">Add course</button>
+  </form>
+</section>
+</div></main><footer class="site-footer"><div class="wrap">
+  TextSwap connects students. Meet in public places, and never share your home address.
+</div></footer>
+<script type="module" src="/js/courses.js"></script>
+</body></html>

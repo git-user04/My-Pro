@@ -4,19 +4,20 @@ from flask import jsonify
 class ApiError(Exception):
     """Raised anywhere in the app; rendered as {"error": {"code", "message"}}."""
 
-    def __init__(self, code, message, status=400):
+    def __init__(self, code, message, status=400, extra=None):
         super().__init__(message)
         self.code, self.message, self.status = code, message, status
+        self.extra = extra or {}  # merged into the error object, e.g. {"suggestions": [...]}
 
 
-def error_response(code, message, status):
-    return jsonify({"error": {"code": code, "message": message}}), status
+def error_response(code, message, status, extra=None):
+    return jsonify({"error": {"code": code, "message": message, **(extra or {})}}), status
 
 
 def register_error_handlers(app):
     @app.errorhandler(ApiError)
     def _api(e):
-        return error_response(e.code, e.message, e.status)
+        return error_response(e.code, e.message, e.status, e.extra)
 
     @app.errorhandler(404)
     def _404(_e):

@@ -8,10 +8,12 @@ Stack: HTML/CSS/vanilla JS, Python (Flask), MySQL 8.
 | Phase | Branch | Scope | Status |
 |---|---|---|---|
 | 1 | `phase-1-foundation-auth` | Project scaffold, full DB schema, authentication, security baseline, frontend shell | Done |
-| 2 | `phase-2-courses-books` | Institutions, courses, books, My Courses, crowdsourced course book lists, admin merge | Planned |
+| 2 | `phase-2-courses-books` | Institutions, courses, books, My Courses, crowdsourced course book lists, admin merge | Done |
 | 3 | `phase-3-listings-search` | Listings, photo uploads, search, filters, listing detail, seller dashboard | Planned |
 | 4 | `phase-4-requests-meetups` | Requests, transactional accept, meetups, ratings, notifications, scheduled jobs | Planned |
 | 5 | `phase-5-matching-moderation` | Suggestions and scoring, wanted posts, reports, admin tools, tests, deployment | Planned |
+
+> Full step-by-step instructions (Windows, macOS, Linux): **[docs/SETUP.md](docs/SETUP.md)**
 
 ## Quick start
 
@@ -26,6 +28,7 @@ mysql -u root -p -e "CREATE DATABASE textswap CHARACTER SET utf8mb4; \
 
 flask --app backend/run.py init-db        # creates all tables (drops existing ones!)
 flask --app backend/run.py create-admin --email you@example.com --password 'Str0ngPass1'
+flask --app backend/run.py seed-demo      # optional demo colleges, courses and books
 flask --app backend/run.py run            # http://127.0.0.1:5000
 ```
 
@@ -55,6 +58,25 @@ db/schema.sql       Complete MySQL schema for all phases
 frontend/           Static pages, served by Flask at "/"
 tests/              pytest suite
 ```
+
+## Phase 2 API
+
+Reads are public. Writes need a verified email. "Add" endpoints return the existing record (`created: false`) instead of making duplicates.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET, POST | `/api/institutions` | `?q=`. POST returns `409 possible_duplicate` with `suggestions`, unless `force: true` |
+| GET, POST | `/api/courses` | `?q=&institution_id=`. Course code is normalised (`CS 301` = `CS-301` = `CS301`) |
+| GET | `/api/courses/<id>` | Includes `in_my_courses` when logged in |
+| GET, POST | `/api/courses/<id>/books` | GET returns `verified` and `pending` lists. POST takes `requirement` and `book_id` or `book{...}` |
+| POST | `/api/course-books/<id>/confirm` | Becomes Verified after 2 confirmations from other users (`VERIFY_THRESHOLD`) |
+| POST | `/api/course-books/<id>/flag` | Creates an open report for admins |
+| GET, POST | `/api/books` | Search by title, author or ISBN. ISBN-10/13 validated; editions never merge |
+| GET | `/api/books/lookup?isbn=` | Local match first, then Open Library. Reports `service_available: false` on outage |
+| GET, POST, DELETE | `/api/me/courses` | My Courses per term (`odd`, `even`, `spring`, `summer`, `autumn`, `winter`) |
+| POST | `/api/admin/merge` | Admin only. `{type: institution/course/book, source_id, target_id}`, one transaction, audit-logged |
+
+Rules worth knowing: you cannot confirm an entry you added, nobody can confirm twice, and admin-added entries are Verified immediately.
 
 ## Conventions
 

@@ -13,12 +13,15 @@ export async function initLayout({ requireLogin = false, redirectIfLoggedIn = fa
       const a = document.createElement("a"); a.textContent = text; a.href = href; if (cls) a.className = cls; nav.append(a);
     };
     if (user) {
+      add("Courses", "/courses.html");
+      add("My courses", "/my-courses.html");
       add("Dashboard", "/dashboard.html");
       const out = document.createElement("button");
       out.className = "btn secondary"; out.type = "button"; out.textContent = "Log out";
       out.addEventListener("click", async () => { await api("/api/auth/logout", { method: "POST" }); resetCsrf(); location.href = "/"; });
       nav.append(out);
     } else {
+      add("Courses", "/courses.html");
       add("Log in", "/login.html");
       add("Create account", "/register.html", "btn accent");
     }

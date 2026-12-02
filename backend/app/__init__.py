@@ -1,7 +1,7 @@
 from flask import Flask, g, jsonify, send_from_directory, session
 from sqlalchemy import text
 
-from .cli import register_cli
+from .cli import register_cli, register_demo_cli
 from .config import Config
 from .extensions import db, limiter
 from .security import add_security_headers, csrf_protect
@@ -24,10 +24,13 @@ def create_app(config_object=None):
     limiter.init_app(app)
     register_error_handlers(app)
     register_cli(app)
+    register_demo_cli(app)
 
+    from .admin import routes as admin_routes
     from .auth import profile, routes as auth_routes
-    app.register_blueprint(auth_routes.bp)
-    app.register_blueprint(profile.bp)
+    from .catalog import routes as catalog_routes
+    for module in (auth_routes, profile, catalog_routes, admin_routes):
+        app.register_blueprint(module.bp)
 
     @app.before_request
     def load_user():

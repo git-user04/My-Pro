@@ -7,7 +7,7 @@ async function loadCsrf() {
 }
 
 export class ApiError extends Error {
-  constructor(code, message, status) { super(message); this.code = code; this.status = status; }
+  constructor(code, message, status, extra = {}) { super(message); this.code = code; this.status = status; this.extra = extra; }
 }
 
 export async function api(path, { method = "GET", body } = {}, retried = false) {
@@ -22,7 +22,7 @@ export async function api(path, { method = "GET", body } = {}, retried = false) 
   if (!res.ok) {
     const err = data.error || { code: "error", message: "Something went wrong." };
     if (err.code === "csrf_failed" && !retried) { await loadCsrf(); return api(path, { method, body }, true); }
-    throw new ApiError(err.code, err.message, res.status);
+    throw new ApiError(err.code, err.message, res.status, err);
   }
   return data;
 }

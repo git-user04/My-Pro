@@ -84,3 +84,20 @@ def registered(client):
     r = client.post("/api/auth/register", USER)
     assert r.status_code == 201, r.get_json()
     return client
+
+
+@pytest.fixture
+def make_user(app):
+    """Factory: returns a logged-in Client. verified/admin are set directly in the DB."""
+    from sqlalchemy import text
+
+    def _make(email, verified=True, admin=False, name="Test User"):
+        c = Client(app)
+        r = c.post("/api/auth/register", {**USER, "email": email, "name": name})
+        assert r.status_code == 201, r.get_json()
+        with app.app_context():
+            db.session.execute(text("UPDATE users SET email_verified=:v, role=:r WHERE email=:e"),
+                               {"v": int(verified), "r": "admin" if admin else "student", "e": email})
+            db.session.commit()
+        return c
+    return _make
