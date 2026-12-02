@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account | TextSwap</title>
+<meta name="description" content="Buy and sell second-hand textbooks matched to your course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="register">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/" aria-label="TextSwap home">Text<span>Swap</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/login.html">Log in</a><a class="btn accent" href="/register.html">Create account</a></nav>
+</div></header>
+<main id="main" class="auth"><div class="wrap">
+<div class="card"><h1 class="h2">Create your account</h1>
+<div id="msg" class="alert" role="alert" hidden></div>
+<form id="register-form" novalidate>
+  <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100"></div>
+  <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+  <div class="field"><label for="city">City</label><input id="city" name="city" type="text" autocomplete="address-level2" required>
+    <p class="hint">Used to show you nearby books. We never show it with your contact details.</p></div>
+  <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="pw-hint">
+    <p class="hint" id="pw-hint">At least 8 characters, with a letter and a number.</p></div>
+  <div class="field"><label class="check"><input type="checkbox" name="accept_terms" required><span>I am 16 or older and I accept the Terms of Use.</span></label></div>
+  <button class="btn accent" type="submit">Create account</button>
+</form>
+<p class="muted">Already registered? <a href="/login.html">Log in</a></p>
+</div></div></main><footer class="site-footer"><div class="wrap">
+  TextSwap connects students. Meet in public places, and never share your home address.
+</div></footer>
+<script type="module" src="/js/auth.js"></script>
+</body></html>
