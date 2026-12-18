@@ -13,6 +13,9 @@ export async function initLayout({ requireLogin = false, redirectIfLoggedIn = fa
       const a = document.createElement("a"); a.textContent = text; a.href = href; if (cls) a.className = cls; nav.append(a);
     };
     if (user) {
+      add("Browse", "/search.html");
+      add("Sell a book", "/sell.html");
+      add("My listings", "/my-listings.html");
       add("Courses", "/courses.html");
       add("My courses", "/my-courses.html");
       add("Dashboard", "/dashboard.html");
@@ -21,6 +24,7 @@ export async function initLayout({ requireLogin = false, redirectIfLoggedIn = fa
       out.addEventListener("click", async () => { await api("/api/auth/logout", { method: "POST" }); resetCsrf(); location.href = "/"; });
       nav.append(out);
     } else {
+      add("Browse", "/search.html");
       add("Courses", "/courses.html");
       add("Log in", "/login.html");
       add("Create account", "/register.html", "btn accent");

@@ -27,7 +27,7 @@ def csrf_protect():
 def add_security_headers(resp):
     resp.headers["Content-Security-Policy"] = (
         "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; "
-        "font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; "
+        "font-src https://fonts.gstatic.com; img-src 'self' data: blob:; frame-ancestors 'none'; "
         "base-uri 'self'; form-action 'self'"
     )
     resp.headers["X-Content-Type-Options"] = "nosniff"

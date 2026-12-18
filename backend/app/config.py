@@ -45,6 +45,14 @@ class Config:
     RATELIMIT_ENABLED = True
     RATELIMIT_STORAGE_URI = "memory://"
 
+    # Listings and photos
+    UPLOAD_DIR = os.getenv("UPLOAD_DIR", str(ROOT / "uploads"))
+    MAX_PHOTO_BYTES = 2 * 1024 * 1024
+    MAX_PHOTOS = 4
+    MAX_CONTENT_LENGTH = 12 * 1024 * 1024  # 4 photos + form fields
+    LISTING_DAYS = int(os.getenv("LISTING_DAYS", "90"))
+    CURRENCIES = tuple(os.getenv("CURRENCIES", "INR,USD,EUR,GBP").split(","))
+
     # Product settings used by later phases (kept here so they stay configurable)
     VERIFY_THRESHOLD = int(os.getenv("VERIFY_THRESHOLD", "2"))
     QUEUE_PENDING_ON_ACCEPT = _bool("QUEUE_PENDING_ON_ACCEPT", True)
@@ -59,3 +67,4 @@ class TestConfig(Config):
     SESSION_COOKIE_SECURE = False
     MAIL_MODE = "memory"
     RATELIMIT_ENABLED = False
+    UPLOAD_DIR = __import__("tempfile").mkdtemp(prefix="textswap-test-uploads-")

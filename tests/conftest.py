@@ -59,6 +59,9 @@ class Client:
     def post(self, url, json=None, headers=None):
         return self.c.post(url, json=json if json is not None else {}, headers=self._h(headers))
 
+    def post_form(self, url, data, headers=None):
+        return self.c.post(url, data=data, headers=self._h(headers), content_type="multipart/form-data")
+
     def put(self, url, json=None):
         return self.c.put(url, json=json or {}, headers=self._h())
 

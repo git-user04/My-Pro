@@ -9,7 +9,7 @@ Stack: HTML/CSS/vanilla JS, Python (Flask), MySQL 8.
 |---|---|---|---|
 | 1 | `phase-1-foundation-auth` | Project scaffold, full DB schema, authentication, security baseline, frontend shell | Done |
 | 2 | `phase-2-courses-books` | Institutions, courses, books, My Courses, crowdsourced course book lists, admin merge | Done |
-| 3 | `phase-3-listings-search` | Listings, photo uploads, search, filters, listing detail, seller dashboard | Planned |
+| 3 | `phase-3-listings-search` | Listings, photo uploads, search, filters, listing detail, seller dashboard | Done |
 | 4 | `phase-4-requests-meetups` | Requests, transactional accept, meetups, ratings, notifications, scheduled jobs | Planned |
 | 5 | `phase-5-matching-moderation` | Suggestions and scoring, wanted posts, reports, admin tools, tests, deployment | Planned |
 
@@ -78,6 +78,24 @@ Reads are public. Writes need a verified email. "Add" endpoints return the exist
 
 Rules worth knowing: you cannot confirm an entry you added, nobody can confirm twice, and admin-added entries are Verified immediately.
 
+## Phase 3 API
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/api/listings` | Public search. `q` (title, author, ISBN, course code), `institution_id`, `course_id`, `term_season`, `term_year`, `condition` (comma list), `min_price`, `max_price`, `city`, `sort` (`relevance`, `newest`, `price_asc`, `price_desc`), `page`, `per_page` (max 50) |
+| POST | `/api/listings` | Verified users. `multipart/form-data` with fields plus 1-4 `photos`. Returns `409 duplicate_listing` unless `confirm_duplicate=true` |
+| GET | `/api/listings/<id>` | Guests get a trimmed view (no description, meetup area, extra photos). Never includes contact details |
+| PUT | `/api/listings/<id>` | Seller only, active listings only, partial updates |
+| DELETE | `/api/listings/<id>` | Withdraw. Open requests on it are declined |
+| POST | `/api/listings/<id>/sold` / `/renew` | Sold closes open requests. Renew restarts the 90-day clock |
+| POST, DELETE | `/api/listings/<id>/photos[/<photo_id>]` | Max 4 photos, never fewer than 1 |
+| GET | `/api/me/listings` | Seller dashboard data, with pending request counts |
+| GET | `/uploads/<name>` | Serves photos (only random hash names are accepted) |
+
+Photo handling: the file is decoded and re-encoded with Pillow, its type is judged from its content (not its name), it is saved under a random name, and EXIF data (including GPS location) is stripped. Limit: 2 MB per photo, JPG or PNG.
+
+Listings that are past `expires_at` stay `active` in the database but are hidden from search and flagged `expired` for the seller to renew. The scheduled job and notifications for this arrive in Phase 4.
+
 ## Conventions
 
 - All API routes live under `/api`. Errors are always `{"error": {"code": "...", "message": "..."}}`.
@@ -105,4 +123,5 @@ Rules worth knowing: you cannot confirm an entry you added, nobody can confirm t
 - `listings.condition` is named `book_condition` because `CONDITION` is a reserved word in MySQL.
 - `exchange_requests.status` gains a `queued` value to support the "queue pending requests on accept" option (default on, `QUEUE_PENDING_ON_ACCEPT`).
 - Extra tables and columns: `auth_tokens` (verify and reset tokens, stored hashed), and on `users`: `failed_logins`, `locked_until`, `terms_accepted_at`, `notify_email`.
+- A listing's course and semester are optional (the PRD lists them as required). Books without a course still sell; the UI encourages adding one.
 - One live request per buyer per listing is enforced by a unique key over a generated column, since MySQL has no partial indexes.

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit listing | TextSwap</title>
+<meta name="description" content="Buy and sell second-hand textbooks matched to your course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="edit">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/" aria-label="TextSwap home">Text<span>Swap</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/login.html">Log in</a><a class="btn accent" href="/register.html">Create account</a></nav>
+</div></header>
+<main id="main" class="auth"><div class="wrap stackwide">
+<div><h1 class="h2">Edit listing</h1><p id="book" class="muted"></p></div>
+<div id="msg" class="alert" role="alert" hidden></div>
+<form id="edit-form" class="card wide" novalidate>
+  <div class="row">
+    <div class="field"><label for="price">Price</label><input id="price" name="price" type="number" min="0" step="1" class="narrow"></div>
+    <div class="field"><label for="currency">Currency</label><select id="currency" name="currency"><option value="INR">INR (₹)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></div>
+  </div>
+  <div class="field"><label for="condition">Condition</label><select id="condition" name="condition"><option value="">Choose...</option><option value="new">New</option><option value="like_new">Like new</option><option value="good">Good</option><option value="fair">Fair</option><option value="poor">Poor</option></select></div>
+  <div class="field"><label for="meetup_area">Meetup area</label><input id="meetup_area" name="meetup_area" type="text" maxlength="150"></div>
+  <div class="field"><label for="description">Notes</label><textarea id="description" name="description" rows="4" maxlength="1000"></textarea></div>
+  <button class="btn accent" type="submit">Save changes</button>
+</form>
+<section class="card wide"><h2 class="h3">Photos</h2>
+  <ul id="photos-now" class="previews"></ul>
+  <form id="photo-form" class="row"><div id="add-photos"><label for="new-photos">Add photos</label><input id="new-photos" type="file" accept="image/jpeg,image/png" multiple></div><button class="btn secondary" type="submit">Upload</button></form>
+</section>
+</div></main><footer class="site-footer"><div class="wrap">
+  TextSwap connects students. Meet in public places, and never share your home address.
+</div></footer>
+<script type="module" src="/js/edit-listing.js"></script>
+</body></html>

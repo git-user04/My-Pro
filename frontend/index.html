@@ -21,6 +21,11 @@
   <div>
     <h1>The right textbook for your course. Pass yours on.</h1>
     <p class="lead">List the books you no longer need in about two minutes. Tell us your courses and we show you the used copies that match, tagged by course code, semester and condition.</p>
+    <form class="hero-search" action="/search.html" method="get" role="search">
+      <label class="sr" for="hq">Search for a book</label>
+      <input id="hq" name="q" type="search" placeholder="Title, author, ISBN or course code">
+      <button class="btn accent" type="submit">Search</button>
+    </form>
     <div class="cta-row">
       <a class="btn accent" href="/register.html">Create a free account</a>
       <a class="btn secondary" href="/login.html">Log in</a>

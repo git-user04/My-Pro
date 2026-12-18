@@ -13,10 +13,11 @@ export class ApiError extends Error {
 export async function api(path, { method = "GET", body } = {}, retried = false) {
   const write = method !== "GET";
   if (write && !csrfToken) await loadCsrf();
+  const isForm = body instanceof FormData;  // multipart: the browser sets the boundary header itself
   const res = await fetch(path, {
     method, credentials: "same-origin",
-    headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...(write ? { "X-CSRF-Token": csrfToken } : {}) },
-    body: body ? JSON.stringify(body) : undefined,
+    headers: { ...(body && !isForm ? { "Content-Type": "application/json" } : {}), ...(write ? { "X-CSRF-Token": csrfToken } : {}) },
+    body: body ? (isForm ? body : JSON.stringify(body)) : undefined,
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {

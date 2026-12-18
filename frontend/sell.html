@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sell a book | TextSwap</title>
+<meta name="description" content="Buy and sell second-hand textbooks matched to your course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="sell">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/" aria-label="TextSwap home">Text<span>Swap</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/login.html">Log in</a><a class="btn accent" href="/register.html">Create account</a></nav>
+</div></header>
+<main id="main" class="auth"><div class="wrap stackwide">
+<h1 class="h2">Sell a book</h1>
+<p id="unverified" class="alert info" hidden>Verify your email first. We sent a link to your inbox. Then come back here.</p>
+<div id="wizard" class="card wide">
+  <p id="stepper" class="muted" role="status"></p>
+<div id="msg" class="alert" role="alert" hidden></div>
+  <section data-step="1">
+    <h2 tabindex="-1">Which book?</h2>
+    <label for="book-q">Search by title, author or ISBN</label>
+    <input id="book-q" type="search" autocomplete="off">
+    <ul id="book-results" class="picklist"></ul>
+    <p id="book-picked" class="alert ok" hidden></p>
+    <details id="add-book-details"><summary>Can't find it? Add the book</summary>
+      <form id="new-book" novalidate>
+        <div class="field"><label for="nb-isbn">ISBN (optional)</label>
+          <div class="row"><input id="nb-isbn" name="isbn" type="text" inputmode="numeric"><button id="lookup" class="btn secondary" type="button">Look up</button></div></div>
+        <div class="field"><label for="nb-title">Title</label><input id="nb-title" name="title" type="text" required maxlength="300"></div>
+        <div class="field"><label for="nb-author">Author</label><input id="nb-author" name="author" type="text" required maxlength="300"></div>
+        <div class="field"><label for="nb-edition">Edition</label><input id="nb-edition" name="edition" type="text" maxlength="50" placeholder="3rd"></div>
+        <button class="btn" type="submit">Use this book</button>
+      </form></details>
+    <div class="row nav-row"><span></span><button class="btn accent" type="button" data-next>Next</button></div>
+  </section>
+  <section data-step="2" hidden>
+    <h2 tabindex="-1">Which course uses it?</h2>
+    <p class="hint">This helps classmates find your book. You can skip it.</p>
+    <label for="course-q">Search by course code, title or college</label>
+    <input id="course-q" type="search" autocomplete="off">
+    <ul id="course-results" class="picklist"></ul>
+    <p id="course-picked" class="alert ok" hidden></p>
+    <div id="term-fields" class="row" hidden>
+      <div class="field"><label for="term">Semester</label><select id="term"></select></div>
+      <div class="field"><label for="year">Year</label><input id="year" type="number" min="2000" max="2100" class="narrow"></div>
+    </div>
+    <div class="row nav-row"><button class="btn secondary" type="button" data-back>Back</button>
+      <span class="row"><button id="skip-course" class="btn secondary" type="button">Skip</button><button class="btn accent" type="button" data-next>Next</button></span></div>
+  </section>
+  <section data-step="3" hidden>
+    <h2 tabindex="-1">Price and condition</h2>
+    <div class="row">
+      <div class="field"><label for="price">Price</label><input id="price" type="number" min="0" step="1" inputmode="decimal" class="narrow"></div>
+      <div class="field"><label for="currency">Currency</label><select id="currency"><option value="INR">INR (₹)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></div>
+    </div>
+    <div class="field"><label for="condition">Condition</label><select id="condition"><option value="">Choose...</option><option value="new">New</option><option value="like_new">Like new</option><option value="good">Good</option><option value="fair">Fair</option><option value="poor">Poor</option></select>
+      <p class="hint">Be honest about highlighting, notes and torn pages. It saves time-wasters.</p></div>
+    <div class="field"><label for="meetup_area">Where can you meet?</label><input id="meetup_area" type="text" maxlength="150" placeholder="e.g. Main library entrance">
+      <p class="hint">A public place. Never your home address.</p></div>
+    <div class="field"><label for="description">Notes (optional)</label><textarea id="description" rows="4" maxlength="1000"></textarea></div>
+    <div class="row nav-row"><button class="btn secondary" type="button" data-back>Back</button><button class="btn accent" type="button" data-next>Next</button></div>
+  </section>
+  <section data-step="4" hidden>
+    <h2 tabindex="-1">Add photos</h2>
+    <p class="hint">1 to 4 photos, JPG or PNG, up to 2 MB each. Show the cover and any wear. Location data is removed from your photos.</p>
+    <label class="btn secondary" for="photos">Choose photos</label>
+    <input id="photos" class="sr" type="file" accept="image/jpeg,image/png" multiple>
+    <p id="photo-count" class="muted" role="status"></p>
+    <ul id="previews" class="previews"></ul>
+    <div id="dupe-box" class="alert info" hidden></div>
+    <div class="row nav-row"><button class="btn secondary" type="button" data-back>Back</button><button id="publish" class="btn accent" type="button">Publish listing</button></div>
+  </section>
+</div></div></main><footer class="site-footer"><div class="wrap">
+  TextSwap connects students. Meet in public places, and never share your home address.
+</div></footer>
+<script type="module" src="/js/sell.js"></script>
+</body></html>

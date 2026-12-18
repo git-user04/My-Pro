@@ -27,6 +27,10 @@ def register_error_handlers(app):
     def _405(_e):
         return error_response("method_not_allowed", "This method is not allowed here.", 405)
 
+    @app.errorhandler(413)
+    def _413(_e):
+        return error_response("too_large", "That upload is too large. Photos can be 2 MB each.", 413)
+
     @app.errorhandler(429)
     def _429(_e):
         return error_response("rate_limited", "Too many attempts. Please wait a bit and try again.", 429)

@@ -19,3 +19,30 @@ export function termSelectOptions() {
 export function debounce(fn, ms = 250) {
   let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
 }
+
+export const CONDITION_LABELS = { new: "New", like_new: "Like new", good: "Good", fair: "Fair", poor: "Poor" };
+
+export function money(price, currency = "INR") {
+  try { return new Intl.NumberFormat("en-IN", { style: "currency", currency, maximumFractionDigits: price % 1 ? 2 : 0 }).format(price); }
+  catch { return `${currency} ${price}`; }
+}
+
+export function termLabel(season, year) {
+  return season ? `${TERM_LABELS[season] || season} ${year}` : null;
+}
+
+export function listingCard(l) {
+  const sub = [l.course?.code, termLabel(l.term_season, l.term_year)].filter(Boolean).join(" · ");
+  return el("li", { class: "card-item" },
+    el("a", { class: "thumb-link", href: `/listing.html?id=${l.id}`, "aria-label": `${l.book.title}, ${money(l.price, l.currency)}` },
+      l.photo ? el("img", { src: `/uploads/${l.photo}`, alt: "", loading: "lazy" }) : el("div", { class: "thumb-empty" }, "No photo")),
+    el("div", { class: "card-body" },
+      el("a", { class: "item-title", href: `/listing.html?id=${l.id}` }, l.book.title),
+      el("div", { class: "muted" }, l.book.author + (l.book.edition ? ` · ${l.book.edition} ed.` : "")),
+      sub ? el("div", { class: "muted" }, sub) : null,
+      el("div", { class: "price-row" },
+        el("strong", { class: "price" }, money(l.price, l.currency)),
+        el("span", { class: "badge" }, CONDITION_LABELS[l.condition])),
+      el("div", { class: "muted small-text" }, `${l.seller.first_name} · ${l.seller.city}` +
+        (l.seller.rating_count ? ` · ★ ${l.seller.rating_avg.toFixed(1)} (${l.seller.rating_count})` : ""))));
+}

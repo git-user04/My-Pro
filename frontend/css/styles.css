@@ -70,7 +70,7 @@ a:hover { color: var(--teal-dark); }
 .field { margin-bottom: 1.1rem; }
 label { display: block; font-weight: 700; margin-bottom: .3rem; }
 .hint { color: var(--muted); font-size: .92rem; margin: .25rem 0 0; }
-input[type=text], input[type=search], input[type=number], select, input[type=email], input[type=password], input[type=tel] {
+textarea, input[type=text], input[type=search], input[type=number], select, input[type=email], input[type=password], input[type=tel] {
   width: 100%; font: inherit; padding: .65rem .75rem; border: 2px solid #9aa9a1; border-radius: 8px; background: #fff; color: var(--ink); }
 input:focus { border-color: var(--ink); outline: 3px solid var(--accent); outline-offset: 0; }
 .check { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; }
@@ -114,3 +114,46 @@ a.item-title:hover { text-decoration: underline; }
 details summary { cursor: pointer; color: var(--teal); }
 details .row { margin-top: .4rem; }
 details input[type=text] { width: min(22rem, 100%); }
+
+/* listings */
+textarea { font: inherit; }
+.hero-search { display: flex; gap: .5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+.hero-search input { flex: 1 1 14rem; }
+.spread { justify-content: space-between; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.card-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.thumb-link { display: block; aspect-ratio: 4 / 3; background: #e4e9e6; }
+.thumb-link img, .gallery-main { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-empty { display: grid; place-items: center; height: 100%; min-height: 8rem; color: var(--muted); background: #e4e9e6; }
+.thumb-empty.big { min-height: 18rem; border-radius: var(--radius); }
+.card-body { padding: .8rem .9rem 1rem; display: grid; gap: .25rem; }
+.price-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: .2rem; }
+.price { font: 800 1.25rem var(--font-head); }
+.big-price { font-size: 2rem; }
+.small-text { font-size: .9rem; }
+.filters .row { align-items: stretch; }
+.filter-box { margin-top: 1rem; }
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1rem 0; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 700; margin-bottom: .3rem; }
+.checks { display: grid; gap: .3rem; }
+.pager { justify-content: center; margin-top: .5rem; }
+.detail { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: start; }
+.gallery-main { aspect-ratio: 4 / 3; border-radius: var(--radius); border: 1px solid var(--line); }
+.thumbs { display: flex; gap: .5rem; margin-top: .5rem; flex-wrap: wrap; }
+.thumb-btn { padding: 0; border: 2px solid var(--line); border-radius: 8px; background: none; cursor: pointer; width: 4.5rem; height: 3.5rem; overflow: hidden; }
+.thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.facts { margin: 0; display: grid; gap: .5rem; }
+.kv { display: grid; grid-template-columns: 8rem 1fr; gap: .5rem; }
+.kv dt { font-weight: 700; color: var(--muted); }
+.kv dd { margin: 0; }
+.picklist { list-style: none; margin: .5rem 0; padding: 0; display: grid; gap: .4rem; }
+.pick { width: 100%; text-align: left; font: inherit; padding: .6rem .8rem; border: 2px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
+.pick:hover { border-color: var(--ink); }
+.nav-row { justify-content: space-between; margin-top: 1.5rem; }
+.previews { list-style: none; margin: .5rem 0 1rem; padding: 0; display: flex; gap: .8rem; flex-wrap: wrap; }
+.preview { display: grid; gap: .4rem; justify-items: start; }
+.preview img { width: 8rem; height: 6rem; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.mini { width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: 8px; }
+.card h2[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 760px) { .detail { grid-template-columns: 1fr; } .kv { grid-template-columns: 6.5rem 1fr; } }

@@ -93,6 +93,7 @@ async function main() {
   document.title = `${course.course_code} | TextSwap`;
   $("title").textContent = `${course.course_code} · ${course.course_title}`;
   $("inst").textContent = course.institution_name;
+  $("shop").href = `/search.html?course_id=${course.id}`;
   await loadBooks();
 
   if (user) wireMyCourse(); else $("mine-box").hidden = true;

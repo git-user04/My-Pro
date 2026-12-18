@@ -7,7 +7,7 @@ You need: **Python 3.11+**, **MySQL 8** (MariaDB 10.5+ also works), and **Git**.
 ```bash
 git clone https://github.com/git-user04/My-Pro.git
 cd My-Pro
-git checkout phase-2-courses-books      # or main, once phases are merged
+git checkout phase-3-listings-search    # or main, once phases are merged
 ```
 
 ## 2. Install MySQL
@@ -74,6 +74,8 @@ flask --app backend/run.py create-admin --email you@example.com --password 'Str0
 flask --app backend/run.py seed-demo               # optional: 3 colleges, 5 courses, a few books
 ```
 
+Uploaded photos are stored in an `uploads/` folder in the project root (git-ignored). To use another folder, set `UPLOAD_DIR` in `.env`. Back this folder up together with the database.
+
 ## 7. Run the app
 
 ```bash
@@ -111,4 +113,6 @@ await fetch("/api/admin/merge", {method:"POST", headers:{"Content-Type":"applica
 | `Can't connect to MySQL server` | MySQL is not running (start the service) or the port is not 3306 |
 | `flask: command not found` | The virtual environment is not active (step 4) |
 | Login works but pages show "Refresh the page" | Cookies blocked; use `127.0.0.1` consistently, not a mix with `localhost` |
+| `ModuleNotFoundError: PIL` | Run `pip install -r requirements.txt` again (Pillow was added in Phase 3) |
+| Photo upload says too large | Photos must be JPG or PNG, 2 MB or less each |
 | No verification email | Look in the terminal running the server (`MAIL_MODE=console`) |

@@ -29,7 +29,8 @@ def create_app(config_object=None):
     from .admin import routes as admin_routes
     from .auth import profile, routes as auth_routes
     from .catalog import routes as catalog_routes
-    for module in (auth_routes, profile, catalog_routes, admin_routes):
+    from .listings import routes as listing_routes
+    for module in (auth_routes, profile, catalog_routes, listing_routes, admin_routes):
         app.register_blueprint(module.bp)
 
     @app.before_request

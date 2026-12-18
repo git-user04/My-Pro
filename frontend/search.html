@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse books | TextSwap</title>
+<meta name="description" content="Buy and sell second-hand textbooks matched to your course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="search">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/" aria-label="TextSwap home">Text<span>Swap</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/login.html">Log in</a><a class="btn accent" href="/register.html">Create account</a></nav>
+</div></header>
+<main id="main" class="auth"><div class="wrap stackwide">
+<h1 class="h2">Find a textbook</h1>
+<form id="filters" class="card wide filters" role="search">
+  <div class="row"><label class="sr" for="q">Search</label>
+    <input id="q" name="q" type="search" placeholder="Title, author, ISBN or course code" autocomplete="off">
+    <button class="btn accent" type="submit">Search</button></div>
+  <details class="filter-box"><summary>Filters and sorting</summary>
+    <div class="filter-grid">
+      <fieldset><legend>Condition</legend><div id="cond-group" class="checks"></div></fieldset>
+      <div class="field"><label for="min_price">Min price</label><input id="min_price" name="min_price" type="number" min="0" step="1"></div>
+      <div class="field"><label for="max_price">Max price</label><input id="max_price" name="max_price" type="number" min="0" step="1"></div>
+      <div class="field"><label for="city">City</label><input id="city" name="city" type="text" autocomplete="off"></div>
+      <div class="field"><label for="term_season">Semester</label><select id="term_season" name="term_season"><option value="">Any</option></select></div>
+      <div class="field"><label for="term_year">Year</label><input id="term_year" name="term_year" type="number" min="2000" max="2100"></div>
+      <div class="field"><label for="sort">Sort by</label><select id="sort" name="sort">
+        <option value="">Best match</option><option value="newest">Newest</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option></select></div>
+    </div>
+    <div class="row"><button class="btn" type="submit">Apply</button><button class="btn secondary" type="reset">Clear</button></div>
+  </details>
+</form>
+<p id="scope" class="alert info" hidden></p>
+<p id="status" class="muted" role="status" aria-live="polite"></p>
+<ul id="results" class="grid"></ul>
+<p id="empty" class="muted" hidden>No books match. Try fewer filters, or check back soon. New listings appear all the time.</p>
+<nav id="pager" class="row pager" aria-label="Pages"></nav>
+</div></main><footer class="site-footer"><div class="wrap">
+  TextSwap connects students. Meet in public places, and never share your home address.
+</div></footer>
+<script type="module" src="/js/search.js"></script>
+</body></html>
