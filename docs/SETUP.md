@@ -7,7 +7,7 @@ You need: **Python 3.11+**, **MySQL 8** (MariaDB 10.5+ also works), and **Git**.
 ```bash
 git clone https://github.com/git-user04/My-Pro.git
 cd My-Pro
-git checkout phase-3-listings-search    # or main, once phases are merged
+git checkout phase-4-requests-meetups   # or main, once phases are merged
 ```
 
 ## 2. Install MySQL
@@ -66,6 +66,9 @@ Edit `.env`:
 
 `.env` is git-ignored. Never commit it or paste its contents into chats.
 
+> **Upgrading from an earlier phase with data you want to keep?** Skip `init-db` (it wipes everything) and run
+> `mysql -u textswap -p textswap < db/migrations/phase4_requests.sql` once instead.
+
 ## 6. Create the tables, an admin and demo data
 
 ```bash
@@ -84,6 +87,18 @@ flask --app backend/run.py run
 
 Open **http://127.0.0.1:5000**. Create an account, then look for the verification link in the terminal output
 (`--- EMAIL to ... ---`) and open it. Log in as your admin account to use the admin API.
+
+## Background jobs
+
+The server runs a small scheduler (every 15 minutes) that expires old requests and sends reminders.
+To run it by hand: `flask --app backend/run.py run-jobs`. With several workers, set `SCHEDULER_ENABLED=false` in `.env` and call that command from cron.
+
+## Try the full exchange locally
+
+1. Register two accounts in two different browsers (or one normal and one private window) and verify both emails from the terminal output.
+2. Account A: Sell a book (needs a photo). Account B: open the listing, send a request.
+3. Account A: Requests, open it, Accept. Both sides now see each other's chosen contact detail.
+4. Propose and confirm a meetup, then Mark as sold, then rate each other.
 
 ## 8. Run the tests
 
@@ -115,4 +130,5 @@ await fetch("/api/admin/merge", {method:"POST", headers:{"Content-Type":"applica
 | Login works but pages show "Refresh the page" | Cookies blocked; use `127.0.0.1` consistently, not a mix with `localhost` |
 | `ModuleNotFoundError: PIL` | Run `pip install -r requirements.txt` again (Pillow was added in Phase 3) |
 | Photo upload says too large | Photos must be JPG or PNG, 2 MB or less each |
+| `Unknown column 'buyer_share'` or `accepted_key` | Your database predates Phase 4. Run the migration shown above |
 | No verification email | Look in the terminal running the server (`MAIL_MODE=console`) |

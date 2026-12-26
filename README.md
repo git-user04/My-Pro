@@ -10,7 +10,7 @@ Stack: HTML/CSS/vanilla JS, Python (Flask), MySQL 8.
 | 1 | `phase-1-foundation-auth` | Project scaffold, full DB schema, authentication, security baseline, frontend shell | Done |
 | 2 | `phase-2-courses-books` | Institutions, courses, books, My Courses, crowdsourced course book lists, admin merge | Done |
 | 3 | `phase-3-listings-search` | Listings, photo uploads, search, filters, listing detail, seller dashboard | Done |
-| 4 | `phase-4-requests-meetups` | Requests, transactional accept, meetups, ratings, notifications, scheduled jobs | Planned |
+| 4 | `phase-4-requests-meetups` | Requests, transactional accept, meetups, ratings, notifications, scheduled jobs | Done |
 | 5 | `phase-5-matching-moderation` | Suggestions and scoring, wanted posts, reports, admin tools, tests, deployment | Planned |
 
 > Full step-by-step instructions (Windows, macOS, Linux): **[docs/SETUP.md](docs/SETUP.md)**
@@ -95,6 +95,44 @@ Rules worth knowing: you cannot confirm an entry you added, nobody can confirm t
 Photo handling: the file is decoded and re-encoded with Pillow, its type is judged from its content (not its name), it is saved under a random name, and EXIF data (including GPS location) is stripped. Limit: 2 MB per photo, JPG or PNG.
 
 Listings that are past `expires_at` stay `active` in the database but are hidden from search and flagged `expired` for the seller to renew. The scheduled job and notifications for this arrive in Phase 4.
+
+## Phase 4 API
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/api/listings/<id>/requests` | Verified buyers. Body: `message`, `offered_price`, `share_contact` (`email` or `phone`). One live request per buyer per listing |
+| GET | `/api/me/requests` | `{sent, received}` |
+| GET | `/api/requests/<id>` | Only the buyer, the seller (and admins) can read it. Includes `actions` the viewer may take, the meetup, safety tips and, once accepted, the other party's chosen contact detail |
+| POST | `/api/requests/<id>/accept` | Seller. Body: `share_contact`. Locks the listing, reserves it, queues (or declines) other pending requests |
+| POST | `/api/requests/<id>/decline`, `/cancel`, `/reopen`, `/complete` | Decline and reopen and complete: seller. Cancel: buyer (also releases an accepted reservation) |
+| POST | `/api/requests/<id>/meetup` | Either party, after acceptance. A second proposal is a counter-proposal |
+| POST | `/api/meetups/<id>/confirm` | The party who did not propose it |
+| POST | `/api/requests/<id>/rate` | After completion, once per person. Updates the other person's average |
+| GET | `/api/me/notifications` | `?unread=1&limit=`. Returns `unread_count` |
+| POST | `/api/me/notifications/read` | `{ids: [...]}` or `{all: true}` |
+
+How the guarantees work:
+- **Never two accepted requests for one listing.** Accept locks the listing row (`SELECT ... FOR UPDATE`), then the request, in that order, inside one transaction. As a second line of defence a unique index on `(listing_id, accepted_key)` makes the database itself refuse a second accepted request. A test fires two accepts at once from two sessions and checks that exactly one succeeds.
+- **Contact details stay private.** They are only returned for an `accepted` request, only to its two parties (admins excepted), and only the detail each person chose to share. They are never put in emails or notifications, and not in listing or request lists.
+- **Queue.** By default other pending requests are `queued` when one is accepted. If the accepted buyer cancels, or the seller reopens, queued requests return to `pending` for the seller. Set `QUEUE_PENDING_ON_ACCEPT=false` to decline them instead.
+
+### Background jobs
+
+| Job | What it does |
+|---|---|
+| expire requests | `pending` requests with no response for 7 days (`REQUEST_EXPIRY_DAYS`) become `expired`; the buyer is told |
+| stale reservation | a listing reserved for 14 days (`RESERVATION_REMINDER_DAYS`) without completion prompts the seller, once |
+| expired listing | tells the seller once that a listing expired and can be renewed |
+
+They run every 15 minutes (`JOB_INTERVAL_MINUTES`) inside the app process. With several server workers, set `SCHEDULER_ENABLED=false` and run `flask --app backend/run.py run-jobs` from cron instead. All jobs are safe to run repeatedly.
+
+### Upgrading an existing database from Phase 3
+
+Fresh installs get everything from `flask init-db`. If you already have data, run once instead (this keeps your data):
+
+```bash
+mysql -u textswap -p textswap < db/migrations/phase4_requests.sql
+```
 
 ## Conventions
 

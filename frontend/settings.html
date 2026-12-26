@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings | TextSwap</title>
+<meta name="description" content="Buy and sell second-hand textbooks matched to your course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="settings">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/" aria-label="TextSwap home">Text<span>Swap</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/login.html">Log in</a><a class="btn accent" href="/register.html">Create account</a></nav>
+</div></header>
+<main id="main" class="auth"><div class="wrap stackwide">
+<h1 class="h2">Settings</h1>
+<div id="msg" class="alert" role="alert" hidden></div>
+<form id="profile-form" class="card wide" novalidate>
+  <h2 class="h3">Profile</h2>
+  <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" maxlength="100" autocomplete="name"></div>
+  <div class="field"><label for="city">City</label><input id="city" name="city" type="text" maxlength="100"></div>
+  <div class="field"><label for="contact_phone">Phone (optional)</label><input id="contact_phone" name="contact_phone" type="tel" autocomplete="tel">
+    <p class="hint">Only shared if you choose "phone" when sending or accepting a request, and only with that person.</p></div>
+  <div class="field"><label class="check"><input id="notify_email" name="notify_email" type="checkbox"><span>Email me about requests and meetups</span></label></div>
+  <button class="btn accent" type="submit">Save</button>
+</form>
+<form id="password-form" class="card wide" novalidate>
+  <h2 class="h3">Change password</h2>
+  <div class="field"><label for="current_password">Current password</label><input id="current_password" name="current_password" type="password" autocomplete="current-password"></div>
+  <div class="field"><label for="new_password">New password</label><input id="new_password" name="new_password" type="password" autocomplete="new-password"></div>
+  <button class="btn" type="submit">Change password</button>
+</form>
+<details class="card wide"><summary>Delete my account</summary>
+  <form id="delete-form" class="stackbox">
+    <p>Your listings are withdrawn and your personal details are removed.</p>
+    <label for="del-pw">Confirm with your password</label><input id="del-pw" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn secondary" type="submit">Delete account</button>
+  </form>
+</details>
+</div></main><footer class="site-footer"><div class="wrap">
+  TextSwap connects students. Meet in public places, and never share your home address.
+</div></footer>
+<script type="module" src="/js/settings.js"></script>
+</body></html>

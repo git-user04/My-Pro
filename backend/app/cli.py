@@ -97,3 +97,11 @@ def register_demo_cli(app):
         """Load a few demo institutions, courses and books (safe to run twice)."""
         seed_demo()
         click.echo("Demo catalogue loaded.")
+
+
+def register_jobs_cli(app):
+    @app.cli.command("run-jobs")
+    def _run_jobs():
+        """Run maintenance once (expire requests, remind about reservations and expired listings). Use from cron."""
+        from .jobs import run_all
+        click.echo(run_all())

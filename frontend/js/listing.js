@@ -14,6 +14,32 @@ function gallery(photos, title) {
   return el("div", {}, photos.length ? main : el("div", { class: "thumb-empty big" }, "No photo"), el("div", { class: "thumbs" }, thumbs));
 }
 
+function requestForm(user, l) {
+  if (!user.email_verified) return el("p", { class: "alert info" }, "Verify your email to send a request.");
+  const msg = el("textarea", { id: "r-msg", rows: "3", maxlength: "500", placeholder: "Hi, is this still available?" });
+  const offer = el("input", { id: "r-offer", type: "number", min: "0", step: "1", class: "narrow", placeholder: String(l.price) });
+  const share = el("select", { id: "r-share" }, el("option", { value: "email" }, "My email address"),
+    el("option", { value: "phone", disabled: !user.contact_phone }, user.contact_phone ? "My phone number" : "My phone number (add one in Settings)"));
+  const out = el("div", { id: "r-msg-out", class: "alert", role: "alert", hidden: true });
+  const form = el("form", { class: "card" },
+    el("h2", { class: "h3" }, "Request this book"),
+    out,
+    el("div", { class: "field" }, el("label", { for: "r-msg" }, "Message to the seller (optional)"), msg),
+    el("div", { class: "field" }, el("label", { for: "r-offer" }, `Your offer in ${l.currency} (optional)`), offer),
+    el("div", { class: "field" }, el("label", { for: "r-share" }, "Contact detail to share if the seller accepts"), share,
+      el("p", { class: "hint" }, "Nothing is shared until the seller accepts. Then only this detail is revealed, to this seller.")),
+    el("button", { class: "btn accent", type: "submit" }, "Send request"));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const r = await api(`/api/listings/${l.id}/requests`, { method: "POST",
+        body: { message: msg.value, offered_price: offer.value || undefined, share_contact: share.value } });
+      location.href = `/request.html?id=${r.id}`;
+    } catch (err) { showMessage(out, "error", err.message); }
+  });
+  return form;
+}
+
 async function main() {
   const user = await initLayout();
   let l;
@@ -46,8 +72,11 @@ async function main() {
       el("p", { class: "muted" }, "This is your listing."),
       el("div", { class: "row" }, el("a", { class: "btn accent", href: `/edit-listing.html?id=${l.id}` }, "Edit"),
         el("a", { class: "btn secondary", href: "/my-listings.html" }, "My listings")));
-  } else if (l.status === "active") {
-    side.replaceChildren(el("p", { class: "alert info" }, "Sending a request to the seller opens in the next release of TextSwap. Contact details stay private until the seller accepts."));
+  } else if (l.my_request) {
+    side.replaceChildren(el("p", { class: "alert ok" }, `You have a request on this book (${l.my_request.status}). `,
+      el("a", { href: `/request.html?id=${l.my_request.id}` }, "View it")));
+  } else if (l.status === "active" && !l.expired) {
+    side.replaceChildren(requestForm(user, l));
   } else {
     side.replaceChildren(el("p", { class: "alert info" }, "This book is not available right now."));
   }

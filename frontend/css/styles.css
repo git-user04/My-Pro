@@ -157,3 +157,9 @@ legend { font-weight: 700; margin-bottom: .3rem; }
 .mini { width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: 8px; }
 .card h2[tabindex="-1"]:focus { outline: none; }
 @media (max-width: 760px) { .detail { grid-template-columns: 1fr; } .kv { grid-template-columns: 6.5rem 1fr; } }
+
+/* requests, alerts */
+textarea { width: 100%; padding: .65rem .75rem; border: 2px solid #9aa9a1; border-radius: 8px; }
+.count { display: inline-block; min-width: 1.3rem; padding: 0 .4rem; border-radius: 99px; background: var(--accent); color: var(--ink); font-size: .8rem; font-weight: 800; text-align: center; }
+.list-item.unread { border-left: 5px solid var(--accent); }
+.tips { margin: .4rem 0 0; padding-left: 1.2rem; }

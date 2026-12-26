@@ -171,13 +171,19 @@ CREATE TABLE exchange_requests (
   buyer_id INT UNSIGNED NOT NULL,
   message VARCHAR(500) NULL,
   offered_price DECIMAL(10,2) NULL,
+  buyer_share ENUM('email','phone') NOT NULL DEFAULT 'email',   -- contact detail the buyer agrees to reveal
+  seller_share ENUM('email','phone') NULL,                      -- chosen by the seller on acceptance
   status ENUM('pending','queued','accepted','declined','cancelled','expired','completed') NOT NULL DEFAULT 'pending',
   active_buyer INT UNSIGNED GENERATED ALWAYS AS (
     CASE WHEN status IN ('pending','queued','accepted') THEN buyer_id ELSE NULL END
   ) STORED,
+  -- Database-level guarantee: at most ONE accepted request per listing, even if application locking were bypassed.
+  accepted_key TINYINT GENERATED ALWAYS AS (CASE WHEN status = 'accepted' THEN 1 ELSE NULL END) STORED,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   responded_at DATETIME NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   UNIQUE KEY uq_requests_active (listing_id, active_buyer),
+  UNIQUE KEY uq_requests_one_accepted (listing_id, accepted_key),
   KEY idx_requests_buyer (buyer_id, status),
   KEY idx_requests_status_created (status, created_at),
   CONSTRAINT fk_requests_listing FOREIGN KEY (listing_id) REFERENCES listings(id),
@@ -216,9 +222,11 @@ CREATE TABLE notifications (
   user_id INT UNSIGNED NOT NULL,
   type VARCHAR(50) NOT NULL,
   payload TEXT NOT NULL,
+  ref VARCHAR(80) NULL,  -- dedupe key for reminders sent by scheduled jobs
   is_read TINYINT(1) NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_notifications_user (user_id, is_read, created_at),
+  KEY idx_notifications_ref (user_id, type, ref),
   CONSTRAINT fk_notifications_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

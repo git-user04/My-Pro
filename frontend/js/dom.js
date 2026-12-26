@@ -46,3 +46,15 @@ export function listingCard(l) {
       el("div", { class: "muted small-text" }, `${l.seller.first_name} · ${l.seller.city}` +
         (l.seller.rating_count ? ` · ★ ${l.seller.rating_avg.toFixed(1)} (${l.seller.rating_count})` : ""))));
 }
+
+export const STATUS_LABELS = {
+  pending: "Waiting for seller", queued: "In the queue", accepted: "Accepted", declined: "Declined",
+  cancelled: "Cancelled", expired: "Expired", completed: "Completed",
+};
+export function statusBadge(status) {
+  const cls = status === "accepted" || status === "completed" ? "verified" : ["pending", "queued"].includes(status) ? "pending" : "";
+  return el("span", { class: `badge ${cls}` }, STATUS_LABELS[status] || status);
+}
+export function when(iso) {
+  return iso ? new Date(iso).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "";
+}

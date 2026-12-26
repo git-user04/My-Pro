@@ -11,6 +11,7 @@ from ..utils.db import one, rows, run
 from ..utils.errors import ApiError
 from ..utils.timeutil import utcnow
 from ..utils.validators import clean_str, normalize_isbn
+from ..notifications.service import flush_emails, notify
 from . import photos
 
 CONDITIONS = ("new", "like_new", "good", "fair", "poor")
@@ -169,6 +170,14 @@ def get_detail(listing_id, user):
     out["is_owner"] = owner
     shown = pics if user else pics[:1]
     out["photos"] = [{"id": p["id"], "url": f"/uploads/{p['file_path']}"} for p in shown]
+    out["my_request"] = None
+    if user and not owner:  # the viewer's own live request, so the page can show its state instead of a form
+        out["my_request"] = one("""SELECT id, status FROM exchange_requests
+                                   WHERE listing_id = :l AND buyer_id = :u AND status IN ('pending','queued','accepted')
+                                   ORDER BY id DESC LIMIT 1""", l=listing_id, u=user.id)
+    if owner:
+        out["pending_requests"] = one("SELECT COUNT(*) AS n FROM exchange_requests WHERE listing_id = :l AND status IN ('pending','queued')",
+                                      l=listing_id)["n"]
     return out
 
 
@@ -199,22 +208,44 @@ def update_listing(listing_id, data, user):
     db.session.commit()
 
 
+def _open_requests(listing_id):
+    return rows("""SELECT r.id, r.buyer_id, r.status, b.title FROM exchange_requests r
+                   JOIN listings l ON l.id = r.listing_id JOIN books b ON b.id = l.book_id
+                   WHERE r.listing_id = :i AND r.status IN ('pending','queued','accepted')""", i=listing_id)
+
+
 def withdraw(listing_id, user):
     _own_for_update(listing_id, user, LIVE, "withdrawn")
+    affected = _open_requests(listing_id)
     run("UPDATE listings SET status = 'withdrawn' WHERE id = :i", i=listing_id)
     run("""UPDATE exchange_requests SET status = 'declined', responded_at = :n
            WHERE listing_id = :i AND status IN ('pending','queued','accepted')""", i=listing_id, n=utcnow())
+    run("""UPDATE meetups SET status = 'cancelled' WHERE request_id IN
+           (SELECT id FROM exchange_requests WHERE listing_id = :i)""", i=listing_id)
+    for a in affected:
+        notify(a["buyer_id"], "request_declined", f"\"{a['title']}\" was withdrawn by the seller.",
+               f"/request.html?id={a['id']}", {"request_id": a["id"]}, email=True)
     db.session.commit()
+    flush_emails()
 
 
 def mark_sold(listing_id, user):
     _own_for_update(listing_id, user, LIVE, "marked as sold")
+    affected = _open_requests(listing_id)
     run("UPDATE listings SET status = 'sold' WHERE id = :i", i=listing_id)
     run("UPDATE exchange_requests SET status = 'completed', responded_at = :n WHERE listing_id = :i AND status = 'accepted'",
         i=listing_id, n=utcnow())
     run("""UPDATE exchange_requests SET status = 'declined', responded_at = :n
            WHERE listing_id = :i AND status IN ('pending','queued')""", i=listing_id, n=utcnow())
+    for a in affected:
+        if a["status"] == "accepted":
+            notify(a["buyer_id"], "exchange_completed", f"\"{a['title']}\" is marked as sold. How did it go? Leave a rating.",
+                   f"/request.html?id={a['id']}", {"request_id": a["id"]})
+        else:
+            notify(a["buyer_id"], "request_declined", f"\"{a['title']}\" was sold to someone else.",
+                   f"/request.html?id={a['id']}", {"request_id": a["id"]}, email=True)
     db.session.commit()
+    flush_emails()
 
 
 def renew(listing_id, user):

@@ -53,6 +53,12 @@ class Config:
     LISTING_DAYS = int(os.getenv("LISTING_DAYS", "90"))
     CURRENCIES = tuple(os.getenv("CURRENCIES", "INR,USD,EUR,GBP").split(","))
 
+    # Requests, meetups and background jobs
+    REQUEST_EXPIRY_DAYS = int(os.getenv("REQUEST_EXPIRY_DAYS", "7"))
+    RESERVATION_REMINDER_DAYS = int(os.getenv("RESERVATION_REMINDER_DAYS", "14"))
+    SCHEDULER_ENABLED = _bool("SCHEDULER_ENABLED", True)
+    JOB_INTERVAL_MINUTES = int(os.getenv("JOB_INTERVAL_MINUTES", "15"))
+
     # Product settings used by later phases (kept here so they stay configurable)
     VERIFY_THRESHOLD = int(os.getenv("VERIFY_THRESHOLD", "2"))
     QUEUE_PENDING_ON_ACCEPT = _bool("QUEUE_PENDING_ON_ACCEPT", True)
@@ -67,4 +73,5 @@ class TestConfig(Config):
     SESSION_COOKIE_SECURE = False
     MAIL_MODE = "memory"
     RATELIMIT_ENABLED = False
+    SCHEDULER_ENABLED = False
     UPLOAD_DIR = __import__("tempfile").mkdtemp(prefix="textswap-test-uploads-")

@@ -30,7 +30,7 @@ function item(l) {
     el("div", { class: "badges" },
       el("span", { class: `badge ${l.status === "active" ? "verified" : l.status === "reserved" ? "pending" : ""}` }, l.status),
       l.expired ? el("span", { class: "badge pending" }, "Expired, renew to show it again") : null,
-      l.pending_requests ? el("span", { class: "badge required" }, `${l.pending_requests} request${l.pending_requests === 1 ? "" : "s"}`) : null),
+      l.pending_requests ? el("a", { class: "badge required", href: "/requests.html" }, `${l.pending_requests} request${l.pending_requests === 1 ? "" : "s"}`) : null),
     el("div", { class: "row" }, buttons));
 }
 

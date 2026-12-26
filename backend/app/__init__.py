@@ -1,7 +1,7 @@
 from flask import Flask, g, jsonify, send_from_directory, session
 from sqlalchemy import text
 
-from .cli import register_cli, register_demo_cli
+from .cli import register_cli, register_demo_cli, register_jobs_cli
 from .config import Config
 from .extensions import db, limiter
 from .security import add_security_headers, csrf_protect
@@ -25,12 +25,15 @@ def create_app(config_object=None):
     register_error_handlers(app)
     register_cli(app)
     register_demo_cli(app)
+    register_jobs_cli(app)
 
     from .admin import routes as admin_routes
     from .auth import profile, routes as auth_routes
     from .catalog import routes as catalog_routes
     from .listings import routes as listing_routes
-    for module in (auth_routes, profile, catalog_routes, listing_routes, admin_routes):
+    from .notifications import routes as notification_routes
+    from .requests import routes as request_routes
+    for module in (auth_routes, profile, catalog_routes, listing_routes, request_routes, notification_routes, admin_routes):
         app.register_blueprint(module.bp)
 
     @app.before_request
@@ -46,6 +49,10 @@ def create_app(config_object=None):
 
     app.before_request(csrf_protect)
     app.after_request(add_security_headers)
+
+    if app.config["SCHEDULER_ENABLED"] and not app.config.get("TESTING"):
+        from .jobs import start_scheduler
+        start_scheduler(app)
 
     @app.get("/api/health")
     def health():
